@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VTIMEZONE
+TZID:Europe/London
+X-LIC-LOCATION:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:GMT+1
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:20250815T113000
+DTEND;TZID=Europe/London:20250815T120000
+DTSTAMP:20250811T142358Z
+ORGANIZER;CN=Maria Luque Anguita:mailto:maria.luque@joinef.com
+UID:bekuapgurm047912fv9fj36e0g@google.com
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=
+ TRUE;CN=akshayv@zoho.com;X-NUM-GUESTS=0:mailto:akshayv@zoho.com
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;RSVP=TRUE
+ ;CN=Maria Luque Anguita;X-NUM-GUESTS=0:mailto:maria.luque@joinef.com
+X-GOOGLE-CONFERENCE:https://meet.google.com/hwn-izmc-mco
+X-MICROSOFT-CDO-OWNERAPPTID:-1021960572
+CREATED:20250811T142354Z
+DESCRIPTION:Event Name\nEF London FALL25: First Interview\n\nLocation: This
+  is a Google Meet web conference.\nYou can join this meeting from your comp
+ uter\, tablet\, or smartphone.\nhttps://calendly.com/events/4caec65e-cb5b-4
+ 0e1-b714-b147edd1dea4/google_meet\n\nNeed to make changes to this event?\nC
+ ancel: https://calendly.com/cancellations/b0dd342f-87cb-4f3d-a6f3-968d8a430
+ 948\nReschedule: https://calendly.com/reschedulings/b0dd342f-87cb-4f3d-a6f3
+ -968d8a430948\n\nPowered by Calendly.com\n\n\n-::~:~::~:~:~:~:~:~:~:~:~:~:~
+ :~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-\nJoin with Googl
+ e Meet: https://meet.google.com/hwn-izmc-mco\nOr dial: (GB) +44 20 3957 076
+ 7 PIN: 141010424#\nMore phone numbers: https://tel.meet/hwn-izmc-mco?pin=91
+ 43995033695&hs=7\n\nLearn more about Meet at: https://support.google.com/a/
+ users/answer/9282720\n\nPlease do not edit this section.\n-::~:~::~:~:~:~:~
+ :~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~:~::~:~::-
+LAST-MODIFIED:20250811T142355Z
+LOCATION:Google Meet (instructions in description)
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Akshay V and Maria Luque
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:This is an event reminder
+TRIGGER:-P0DT0H10M0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
