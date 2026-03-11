@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zolabs — Beneficiary Intelligence Platform</title>
+<style>
+  :root {
+    --bg:        #FAF8F5;
+    --bg2:       #F3F0EB;
+    --bg3:       #EAE5DD;
+    --card:      #FFFFFF;
+    --border:    #E2DDD6;
+    --primary:   #2C6E6A;
+    --primary-l: #E0F0EF;
+    --primary-d: #1E4E4B;
+    --accent:    #C96A3A;
+    --accent-l:  #F5E8DF;
+    --text:      #1A1714;
+    --text2:     #5C5650;
+    --text3:     #9C968F;
+    --green:     #2D7A4F;
+    --green-l:   #E0F2E9;
+    --blue:      #2B5BA8;
+    --blue-l:    #E0E9F7;
+    --amber:     #B8860B;
+    --amber-l:   #FEF3CD;
+    --red:       #C0392B;
+    --red-l:     #FDECEA;
+    --purple:    #6B3FA0;
+    --purple-l:  #F0E9FA;
+    --radius:    12px;
+    --radius-sm: 8px;
+    --shadow:    0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+  }
+
+  /* ── SIDEBAR ─────────────────────────────────────────── */
+  .sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+  }
+
+  .logo-text { font-weight: 700; font-size: 17px; letter-spacing: -0.3px; }
+  .logo-badge {
+    font-size: 9px;
+    font-weight: 600;
+    background: var(--primary-l);
+    color: var(--primary);
+    padding: 2px 6px;
+    border-radius: 20px;
+    margin-left: 4px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text3);
+    padding: 16px 20px 6px;
+  }
+
+  .sidebar-nav { padding: 8px 12px; flex: 1; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    transition: all 0.15s;
+    margin-bottom: 2px;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: var(--bg2); color: var(--text); }
+  .nav-item.active { background: var(--primary-l); color: var(--primary); font-weight: 600; }
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--accent);
+    color: white;
+    padding: 1px 7px;
+    border-radius: 20px;
+  }
+  .nav-badge.green { background: var(--green); }
+  .nav-badge.subtle { background: var(--bg3); color: var(--text2); }
+
+  .sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid var(--border);
+  }
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+  .sidebar-user:hover { background: var(--bg2); }
+  .user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .user-name { font-size: 13px; font-weight: 600; }
+  .user-org { font-size: 11px; color: var(--text3); }
+
+  /* ── MAIN CONTENT ─────────────────────────────────────── */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .topbar {
+    height: 60px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .topbar-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; flex: 1; }
+  .topbar-sub { font-size: 13px; color: var(--text3); margin-top: 1px; }
+
+  .content { flex: 1; overflow-y: auto; padding: 28px; }
+
+  /* ── SCREENS ──────────────────────────────────────────── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── BUTTONS ──────────────────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-d); }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-accent:hover { background: #a3522c; }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { background: var(--bg2); }
+  .btn-ghost { background: transparent; color: var(--text2); }
+  .btn-ghost:hover { background: var(--bg2); color: var(--text); }
+  .btn-sm { padding: 6px 12px; font-size: 13px; }
+  .btn-xs { padding: 4px 10px; font-size: 12px; }
+  .btn-danger { background: var(--red-l); color: var(--red); }
+  .btn-danger:hover { background: var(--red); color: white; }
+
+  /* ── CARDS ────────────────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .card-p { padding: 24px; }
+
+  /* ── STAT CARDS ───────────────────────────────────────── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .stat-value { font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+  .stat-delta { font-size: 12px; margin-top: 4px; color: var(--text3); }
+  .stat-delta.up { color: var(--green); }
+  .stat-delta.down { color: var(--red); }
+  .stat-icon { font-size: 22px; float: right; margin-top: -4px; }
+
+  /* ── BADGES ───────────────────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-green { background: var(--green-l); color: var(--green); }
+  .badge-amber { background: var(--amber-l); color: var(--amber); }
+  .badge-red { background: var(--red-l); color: var(--red); }
+  .badge-blue { background: var(--blue-l); color: var(--blue); }
+  .badge-purple { background: var(--purple-l); color: var(--purple); }
+  .badge-primary { background: var(--primary-l); color: var(--primary); }
+  .badge-accent { background: var(--accent-l); color: var(--accent); }
+  .badge-neutral { background: var(--bg3); color: var(--text2); }
+
+  /* ── TABLES ───────────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); padding: 10px 16px; border-bottom: 1px solid var(--border); text-align: left; background: var(--bg); }
+  tbody td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 14px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--bg); cursor: pointer; }
+
+  /* ── INPUT / TEXTAREA ─────────────────────────────────── */
+  .inp, .ta {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    background: var(--card);
+    color: var(--text);
+    transition: border-color 0.15s;
+    font-family: inherit;
+  }
+  .inp:focus, .ta:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-l); }
+  .ta { resize: vertical; min-height: 80px; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; display: block; }
+  .form-hint { font-size: 12px; color: var(--text3); margin-top: 4px; }
+  .form-group { margin-bottom: 18px; }
+
+  /* ── GRID LAYOUTS ─────────────────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ── PROJECT CARDS ────────────────────────────────────── */
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .project-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+  .project-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .project-card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .project-card-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .project-card-obj { font-size: 12px; color: var(--text3); line-height: 1.5; }
+  .project-card-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text3); }
+  .project-card-meta span { display: flex; align-items: center; gap: 4px; }
+  .project-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); }
+  .progress-bar { height: 4px; background: var(--bg3); border-radius: 10px; flex: 1; margin: 0 10px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); border-radius: 10px; transition: width 0.4s; }
+
+  /* ── DISCUSSION GUIDE (BUILDER) ───────────────────────── */
+  .builder-layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+
+  .ai-prompt-box {
+    background: linear-gradient(135deg, var(--primary-l) 0%, #e8f4f3 100%);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .ai-prompt-title { font-size: 14px; font-weight: 700; color: var(--primary-d); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  .ai-prompt-title .spark { font-size: 18px; }
+
+  .question-list { display: flex; flex-direction: column; gap: 12px; }
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s;
+  }
+  .question-card:hover { border-color: var(--primary); }
+  .question-card.probe-card { margin-left: 28px; border-left: 3px solid var(--primary-l); background: var(--bg); }
+  .q-num {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--primary-l); color: var(--primary);
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-num.probe { background: var(--bg3); color: var(--text3); font-size: 11px; }
+  .q-content { flex: 1; }
+  .q-text { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .q-type { font-size: 11px; color: var(--text3); }
+  .q-drag { cursor: grab; color: var(--text3); font-size: 16px; padding: 2px; }
+  .q-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+  .question-card:hover .q-actions { opacity: 1; }
+
+  .launch-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+  }
+  .launch-panel h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+  .launch-stat { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .launch-stat:last-of-type { border-bottom: none; }
+  .launch-stat-label { color: var(--text2); }
+  .launch-stat-val { font-weight: 700; }
+  .phone-upload {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    margin: 14px 0;
+    transition: border-color 0.15s;
+  }
+  .phone-upload:hover { border-color: var(--primary); background: var(--primary-l); }
+  .phone-upload-icon { font-size: 24px; margin-bottom: 6px; }
+  .phone-upload-text { font-size: 13px; color: var(--text2); font-weight: 500; }
+  .phone-upload-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* ── WAVEFORM ANIMATION ───────────────────────────────── */
+  @keyframes wave {
+    0%, 100% { height: 4px; }
+    50% { height: 20px; }
+  }
+  .waveform { display: flex; align-items: center; gap: 3px; height: 24px; }
+  .waveform-bar {
+    width: 3px;
+    background: var(--green);
+    border-radius: 2px;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+  .waveform-bar:nth-child(2) { animation-delay: 0.1s; }
+  .waveform-bar:nth-child(3) { animation-delay: 0.2s; }
+  .waveform-bar:nth-child(4) { animation-delay: 0.3s; }
+  .waveform-bar:nth-child(5) { animation-delay: 0.15s; }
+
+  /* ── TRANSCRIPT SCREEN ────────────────────────────────── */
+  .transcript-layout { display: grid; grid-template-columns: 1fr 360px; gap: 20px; align-items: start; }
+  .bubble-container { display: flex; flex-direction: column; gap: 14px; }
+  .bubble-wrap { display: flex; gap: 10px; }
+  .bubble-wrap.agent { flex-direction: row-reverse; }
+  .bubble-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 2px;
+  }
+  .bubble-avatar.beneficiary { background: var(--bg3); color: var(--text2); }
+  .bubble-avatar.agent { background: var(--primary); color: white; }
+  .bubble {
+    max-width: 72%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .bubble.beneficiary { background: var(--bg2); border-bottom-left-radius: 4px; }
+  .bubble.agent { background: var(--primary); color: white; border-bottom-right-radius: 4px; }
+  .bubble-time { font-size: 11px; color: var(--text3); margin-top: 3px; padding: 0 4px; }
+  .bubble-wrap.agent .bubble-time { text-align: right; }
+
+  .answers-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+  }
+  .answer-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .answer-item:last-child { border-bottom: none; }
+  .answer-q { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text3); margin-bottom: 4px; }
+  .answer-val { font-size: 14px; font-weight: 600; color: var(--text); }
+  .answer-conf { font-size: 11px; color: var(--green); margin-top: 2px; display: flex; align-items: center; gap: 3px; }
+
+  /* ── ANALYTICS ────────────────────────────────────────── */
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-label { width: 120px; text-align: right; color: var(--text2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-track { flex: 1; background: var(--bg3); border-radius: 10px; height: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 10px; background: var(--primary); transition: width 0.6s ease; }
+  .bar-fill.accent { background: var(--accent); }
+  .bar-val { width: 36px; font-size: 12px; font-weight: 700; color: var(--text2); }
+
+  /* donut chart */
+  .donut-wrap { display: flex; align-items: center; gap: 24px; }
+  .donut { position: relative; width: 120px; height: 120px; }
+  .donut-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .donut-center-val { font-size: 24px; font-weight: 800; }
+  .donut-center-lbl { font-size: 11px; color: var(--text3); }
+  .donut-legend { display: flex; flex-direction: column; gap: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── TIMELINE / ACTIVITY ──────────────────────────────── */
+  .activity-list { display: flex; flex-direction: column; gap: 0; }
+  .activity-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-top: 6px; flex-shrink: 0; }
+  .activity-dot.accent { background: var(--accent); }
+  .activity-dot.green { background: var(--green); }
+  .activity-body { flex: 1; }
+  .activity-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .activity-sub { font-size: 12px; color: var(--text3); }
+  .activity-time { font-size: 11px; color: var(--text3); white-space: nowrap; }
+
+  /* ── MODAL ────────────────────────────────────────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card);
+    border-radius: 16px;
+    width: 560px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.2s ease;
+  }
+  @keyframes modalIn { from { opacity:0; transform: scale(0.95) translateY(8px); } to { opacity:1; transform: none; } }
+  .modal-header { padding: 22px 24px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; }
+  .modal-title { font-size: 18px; font-weight: 700; }
+  .modal-sub { font-size: 13px; color: var(--text3); margin-top: 2px; }
+  .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text3); padding: 2px 6px; border-radius: 6px; }
+  .modal-close:hover { background: var(--bg2); color: var(--text); }
+  .modal-body { padding: 22px 24px; }
+  .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+
+  /* ── TOAST ────────────────────────────────────────────── */
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+  .toast {
+    background: var(--text);
+    color: white;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: toastIn 0.2s ease;
+    max-width: 340px;
+  }
+  @keyframes toastIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: none; } }
+  .toast.success { background: var(--green); }
+  .toast.info { background: var(--primary); }
+
+  /* ── TAB BAR ──────────────────────────────────────────── */
+  .tab-bar { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 24px; padding-bottom: 0; }
+  .tab-btn { padding: 9px 18px; font-size: 14px; font-weight: 500; color: var(--text3); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; background: none; border-top: none; border-left: none; border-right: none; }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+  /* ── CHIPS / FILTERS ──────────────────────────────────── */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .chip { padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; border: 1px solid var(--border); background: var(--card); cursor: pointer; transition: all 0.15s; }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+  /* ── SEARCH BOX ───────────────────────────────────────── */
+  .search-box { position: relative; }
+  .search-box input { padding-left: 36px; }
+  .search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 15px; }
+
+  /* ── SECTION HEADER ───────────────────────────────────── */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .section-title { font-size: 16px; font-weight: 700; }
+  .section-sub { font-size: 13px; color: var(--text3); margin-top: 1px; }
+
+  /* ── EMPTY STATE ──────────────────────────────────────── */
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text3); }
+  .empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state-title { font-size: 16px; font-weight: 700; color: var(--text2); margin-bottom: 6px; }
+  .empty-state-sub { font-size: 14px; margin-bottom: 20px; }
+
+  /* ── CALL STATUS CARD ─────────────────────────────────── */
+  .live-call-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 10px;
+    transition: all 0.15s;
+    cursor: pointer;
+  }
+  .live-call-card:hover { border-color: var(--primary); }
+  .live-indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-l); flex-shrink: 0; }
+  .live-indicator.idle { background: var(--text3); box-shadow: none; }
+  .live-indicator.ended { background: var(--amber); box-shadow: 0 0 0 3px var(--amber-l); }
+
+  /* ── SENTIMENT PILL ───────────────────────────────────── */
+  .sentiment-bar { display: flex; height: 6px; border-radius: 10px; overflow: hidden; gap: 2px; }
+  .s-pos { background: var(--green); border-radius: 10px; }
+  .s-neu { background: var(--amber); border-radius: 10px; }
+  .s-neg { background: var(--red); border-radius: 10px; }
+
+  /* ── ONBOARDING STEPPER ───────────────────────────────── */
+  .stepper { display: flex; align-items: center; gap: 0; margin-bottom: 28px; }
+  .step { display: flex; align-items: center; }
+  .step-circle { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 2px solid var(--border); background: var(--card); color: var(--text3); }
+  .step-circle.done { background: var(--primary); border-color: var(--primary); color: white; }
+  .step-circle.active { border-color: var(--primary); color: var(--primary); }
+  .step-label { font-size: 12px; font-weight: 600; color: var(--text3); margin-left: 8px; white-space: nowrap; }
+  .step-label.active { color: var(--primary); }
+  .step-line { flex: 1; height: 1px; background: var(--border); margin: 0 12px; min-width: 20px; }
+  .step-line.done { background: var(--primary); }
+
+  /* ── INSIGHT CARD ─────────────────────────────────────── */
+  .insight-card {
+    background: linear-gradient(135deg, var(--primary-l) 0%, #e6f4f3 100%);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .insight-icon { font-size: 20px; flex-shrink: 0; }
+  .insight-title { font-size: 13px; font-weight: 700; color: var(--primary-d); margin-bottom: 3px; }
+  .insight-body { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* ── THEME PREVIEW ────────────────────────────────────── */
+  .theme-chip { padding: 5px 12px; border-radius: 20px; border: 2px solid transparent; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.15s; }
+  .theme-chip.selected { border-color: var(--primary); }
+
+  /* ── SCROLLBAR ────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* ── RESPONSIVE ADJUSTMENTS ───────────────────────────── */
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .builder-layout, .transcript-layout { grid-template-columns: 1fr; }
+  }
+
+  /* ── HIGHLIGHT on hover for clickable rows ────────────── */
+  .clickable { cursor: pointer; }
+  .clickable:hover { opacity: 0.85; }
+
+  /* ── PROGRAM TAG ──────────────────────────────────────── */
+  .program-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--purple); background: var(--purple-l); padding: 3px 9px; border-radius: 20px; }
+
+  /* ── LOI DISPLAY ──────────────────────────────────────── */
+  .loi-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text3); }
+
+  /* ── NEW PROJECT MODAL STEPS ──────────────────────────── */
+  .template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .template-card { border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 14px; cursor: pointer; transition: all 0.15s; }
+  .template-card:hover, .template-card.selected { border-color: var(--primary); background: var(--primary-l); }
+  .template-icon { font-size: 22px; margin-bottom: 6px; }
+  .template-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .template-desc { font-size: 11px; color: var(--text3); line-height: 1.4; }
+
+  /* ── TOPBAR actions ───────────────────────────────────── */
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); cursor: pointer; background: none; border: 1px solid var(--border); color: var(--text2); font-size: 16px; transition: all 0.15s; }
+  .icon-btn:hover { background: var(--bg2); color: var(--text); }
+
+  /* ── CALLOUT ──────────────────────────────────────────── */
+  .callout { padding: 12px 16px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.5; margin-bottom: 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .callout.info { background: var(--primary-l); border-left: 3px solid var(--primary); color: var(--primary-d); }
+  .callout.warn { background: var(--amber-l); border-left: 3px solid var(--amber); color: #7a5a00; }
+  .callout.success { background: var(--green-l); border-left: 3px solid var(--green); color: #1a4f33; }
+
+  /* ── COMPLETION RATE RING ─────────────────────────────── */
+  .ring-wrap { position: relative; display: inline-block; }
+  .ring-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+  .ring-pct { font-size: 16px; font-weight: 800; }
+  .ring-sub { font-size: 10px; color: var(--text3); }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🎙</div>
+    <div>
+      <span class="logo-text">Zolabs</span>
+      <span class="logo-badge">Beta</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Workspace</div>
+    <div class="nav-item active" onclick="showScreen('dashboard')">
+      <span class="icon">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showScreen('projects')">
+      <span class="icon">📋</span> Projects
+      <span class="nav-badge subtle">4</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('builder')">
+      <span class="icon">🛠</span> Discussion Guide
+    </div>
+
+    <div class="sidebar-section-label">Field Operations</div>
+    <div class="nav-item" onclick="showScreen('calls')">
+      <span class="icon">📞</span> Calls
+      <span class="nav-badge green">2 Live</span>
+    </div>
+    <div class="nav-item" onclick="showScreen('transcript')">
+      <span class="icon">💬</span> Transcripts
+    </div>
+
+    <div class="sidebar-section-label">Intelligence</div>
+    <div class="nav-item" onclick="showScreen('analytics')">
+      <span class="icon">📊</span> Analytics
+    </div>
+    <div class="nav-item" onclick="showScreen('insights')">
+      <span class="icon">✨</span> AI Insights
+    </div>
+
+    <div class="sidebar-section-label">Settings</div>
+    <div class="nav-item" onclick="showToast('Settings coming soon', 'info')">
+      <span class="icon">⚙️</span> Settings
+    </div>
+    <div class="nav-item" onclick="showToast('Integrations panel coming soon', 'info')">
+      <span class="icon">🔗</span> Integrations
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="user-avatar">RK</div>
+      <div>
+        <div class="user-name">Rahul K.</div>
+        <div class="user-org">SEWA Bharat</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN AREA
+═══════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- ── TOP BAR ── -->
+  <header class="topbar" id="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" onclick="showToast('Search coming soon', 'info')">🔍</button>
+      <button class="icon-btn" onclick="showToast('No new notifications', 'info')">🔔</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('newProjectModal')">＋ New Project</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: DASHBOARD
+    ══════════════════════════════════════════════════ -->
+    <section class="screen active" id="screen-dashboard">
+
+      <div class="callout info">
+        <span>📌</span>
+        <span><strong>2 calls live right now</strong> — Youth Employment Survey is actively reaching beneficiaries. <span class="clickable" style="text-decoration:underline;" onclick="showScreen('calls')">View live calls →</span></span>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Active Projects <span class="stat-icon">📋</span></div>
+          <div class="stat-value" style="color:var(--primary)">4</div>
+          <div class="stat-delta up">↑ 1 this month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Beneficiaries Reached <span class="stat-icon">🤝</span></div>
+          <div class="stat-value">1,247</div>
+          <div class="stat-delta up">↑ 18% vs last month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completion Rate <span class="stat-icon">✅</span></div>
+          <div class="stat-value" style="color:var(--green)">78%</div>
+          <div class="stat-delta up">↑ 4 pts this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Calls Today <span class="stat-icon">📞</span></div>
+          <div class="stat-value">63</div>
+          <div class="stat-delta">2 in progress</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+
+        <!-- Active Projects -->
+        <div class="card card-p">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Active Projects</div>
+              <div class="section-sub">Your current data collection studies</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showScreen('projects')">View all</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+
+            <div class="clickable" onclick="showScreen('projects')" style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-l);display:flex;align-items:center;justify-content:center;font-size:18px;">🌾</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:14px;font-weight:700;">Youth Employment Survey</div>
+                <div style="font-size:12px;color:var(--text3);">462 / 600 beneficiaries · 77%</div>
+                <div class="progress-bar" style="margin:6px 0 0;"><div class="progress-fill" style="width:77%"></div></div>
+              </div>
+              <div><span class="badge badge-green">● Live</span></div>
+            </div>
+
+            <div class="clickable" onclick="showScreen('projects')" style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-l);display:flex;align-items:center;justify-content:center;font-size:18px;">🏥</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:14px;font-weight:700;">Primary Healthcare Access</div>
+                <div style="font-size:12px;color:var(--text3);">231 / 400 beneficiaries · 58%</div>
+                <div class="progress-bar" style="margin:6px 0 0;"><div class="progress-fill" style="width:58%"></div></div>
+              </div>
+              <div><span class="badge badge-primary">Running</span></div>
+            </div>
+
+            <div class="clickable" onclick="showScreen('projects')" style="display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);">
+              <div style="width:36px;height:36px;border-radius:10px;background:var(--purple-l);display:flex;align-items:center;justify-content:center;font-size:18px;">🎓</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:14px;font-weight:700;">Alumni Impact Tracking</div>
+                <div style="font-size:12px;color:var(--text3);">89 / 200 beneficiaries · 45%</div>
+                <div class="progress-bar" style="margin:6px 0 0;"><div class="progress-fill" style="width:45%"></div></div>
+              </div>
+              <div><span class="badge badge-amber">Paused</span></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card card-p">
+          <div class="section-header">
+            <div>
+              <div class="section-title">Recent Activity</div>
+              <div class="section-sub">Across all projects today</div>
+            </div>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot green"></div>
+              <div class="activity-body">
+                <div class="activity-title">Call completed · <strong>Priya S.</strong></div>
+                <div class="activity-sub">Youth Employment Survey · 4 min 12 sec · All answers collected</div>
+              </div>
+              <div class="activity-time">2m ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot"></div>
+              <div class="activity-body">
+                <div class="activity-title">Call completed · <strong>Mohan R.</strong></div>
+                <div class="activity-sub">Primary Healthcare Access · 3 min 47 sec · 5 / 6 answers</div>
+              </div>
+              <div class="activity-time">11m ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot accent"></div>
+              <div class="activity-body">
+                <div class="activity-title">New project launched · <strong>Village Water Survey</strong></div>
+                <div class="activity-sub">150 beneficiaries added · Calls starting at 9 AM</div>
+              </div>
+              <div class="activity-time">1h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot green"></div>
+              <div class="activity-body">
+                <div class="activity-title">Data synced → Google Sheets</div>
+                <div class="activity-sub">Youth Employment Survey · 462 rows exported</div>
+              </div>
+              <div class="activity-time">2h ago</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot"></div>
+              <div class="activity-body">
+                <div class="activity-title">AI Insight generated</div>
+                <div class="activity-sub">87% of beneficiaries mentioned transport barriers</div>
+              </div>
+              <div class="activity-time">3h ago</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: PROJECTS
+    ══════════════════════════════════════════════════ -->
+    <section class="screen" id="screen-projects">
+      <div class="section-header" style="margin-bottom:20px;">
+        <div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">Projects</div>
+          <div style="font-size:14px;color:var(--text3);margin-top:2px;">Each project is one data collection study</div>
+        </div>
+        <button class="btn btn-primary" onclick="openModal('newProjectModal')">＋ New Project</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip active">All (4)</div>
+        <div class="chip">Live</div>
+        <div class="chip">Running</div>
+        <div class="chip">Draft</div>
+        <div class="chip">Completed</div>
+        <div style="margin-left:auto;">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input class="inp" style="width:220px;padding-left:34px;" placeholder="Search projects…">
+          </div>
+        </div>
+      </div>
+
+      <div class="project-grid">
+
+        <!-- Project Card 1 -->
+        <div class="project-card" onclick="showScreen('builder')">
+          <div class="project-card-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="project-card-icon" style="background:var(--primary-l);">🌾</div>
+              <div>
+                <div class="project-card-title">Youth Employment Survey</div>
+                <div style="margin-top:3px;"><span class="badge badge-green">● Live</span> <span class="program-tag">Livelihoods</span></div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Options menu','info')">⋯</button>
+          </div>
+          <div class="project-card-obj" style="font-size:13px;color:var(--text2);line-height:1.5;">
+            <strong style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);">Research Objective</strong><br>
+            Understand barriers to formal employment faced by youth aged 18–30 in rural Rajasthan.
+          </div>
+          <div class="project-card-meta">
+            <span>📞 462 reached</span>
+            <span>🎯 600 target</span>
+            <span class="loi-badge">⏱ ~5 min</span>
+          </div>
+          <div class="project-card-footer">
+            <span style="font-size:12px;color:var(--text3);">77% complete</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:77%"></div></div>
+            <span style="font-size:12px;font-weight:700;color:var(--primary)">77%</span>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card" onclick="showScreen('builder')">
+          <div class="project-card-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="project-card-icon" style="background:var(--accent-l);">🏥</div>
+              <div>
+                <div class="project-card-title">Primary Healthcare Access</div>
+                <div style="margin-top:3px;"><span class="badge badge-primary">Running</span> <span class="program-tag">Health</span></div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Options menu','info')">⋯</button>
+          </div>
+          <div class="project-card-obj" style="font-size:13px;color:var(--text2);line-height:1.5;">
+            <strong style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);">Research Objective</strong><br>
+            Assess utilisation of PHC services and identify gaps in last-mile healthcare delivery.
+          </div>
+          <div class="project-card-meta">
+            <span>📞 231 reached</span>
+            <span>🎯 400 target</span>
+            <span class="loi-badge">⏱ ~4 min</span>
+          </div>
+          <div class="project-card-footer">
+            <span style="font-size:12px;color:var(--text3);">58% complete</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:58%"></div></div>
+            <span style="font-size:12px;font-weight:700;color:var(--primary)">58%</span>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="project-card" onclick="showScreen('builder')">
+          <div class="project-card-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="project-card-icon" style="background:var(--purple-l);">🎓</div>
+              <div>
+                <div class="project-card-title">Alumni Impact Tracking</div>
+                <div style="margin-top:3px;"><span class="badge badge-amber">Paused</span> <span class="program-tag">Education</span></div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Options menu','info')">⋯</button>
+          </div>
+          <div class="project-card-obj" style="font-size:13px;color:var(--text2);line-height:1.5;">
+            <strong style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);">Research Objective</strong><br>
+            Measure income change and skill application 12 months post-training programme completion.
+          </div>
+          <div class="project-card-meta">
+            <span>📞 89 reached</span>
+            <span>🎯 200 target</span>
+            <span class="loi-badge">⏱ ~6 min</span>
+          </div>
+          <div class="project-card-footer">
+            <span style="font-size:12px;color:var(--text3);">45% complete</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+            <span style="font-size:12px;font-weight:700;color:var(--primary)">45%</span>
+          </div>
+        </div>
+
+        <!-- Project Card 4: Draft -->
+        <div class="project-card" onclick="showScreen('builder')" style="border-style:dashed;">
+          <div class="project-card-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="project-card-icon" style="background:var(--bg3);">💧</div>
+              <div>
+                <div class="project-card-title">Village Water Survey</div>
+                <div style="margin-top:3px;"><span class="badge badge-neutral">Draft</span> <span class="program-tag">WASH</span></div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();showToast('Options menu','info')">⋯</button>
+          </div>
+          <div class="project-card-obj" style="font-size:13px;color:var(--text2);line-height:1.5;">
+            <strong style="font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);">Research Objective</strong><br>
+            Document water source availability and seasonal access patterns in Bundelkhand villages.
+          </div>
+          <div class="project-card-meta">
+            <span>📞 0 reached</span>
+            <span>🎯 150 target</span>
+            <span class="loi-badge">⏱ ~5 min</span>
+          </div>
+          <div class="project-card-footer">
+            <span style="font-size:12px;color:var(--text3);">Not started</span>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+            <button class="btn btn-primary btn-xs" onclick="event.stopPropagation();showScreen('builder')">Build Guide</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: DISCUSSION GUIDE (BUILDER)
+    ══════════════════════════════════════════════════ -->
+    <section class="screen" id="screen-builder">
+      <!-- Project context header -->
+      <div class="callout info" style="margin-bottom:20px;">
+        <span>📋</span>
+        <div>
+          <strong>Youth Employment Survey</strong> · Research Objective: <em>Understand barriers to formal employment faced by youth aged 18–30 in rural Rajasthan.</em>
+          <span style="float:right;"><span class="loi-badge">⏱ Estimated LOI: 5 min</span></span>
+        </div>
+      </div>
+
+      <div class="stepper" style="margin-bottom:24px;">
+        <div class="step">
+          <div class="step-circle done">✓</div>
+          <div class="step-label active">Project Setup</div>
+        </div>
+        <div class="step-line done"></div>
+        <div class="step">
+          <div class="step-circle active">2</div>
+          <div class="step-label active">Discussion Guide</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          <div class="step-label">Beneficiary List</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          <div class="step-label">Launch</div>
+        </div>
+      </div>
+
+      <div class="builder-layout">
+        <!-- Left: Guide editor -->
+        <div>
+          <!-- AI Prompt Box -->
+          <div class="ai-prompt-box">
+            <div class="ai-prompt-title"><span class="spark">✨</span> Generate with AI</div>
+            <div style="font-size:13px;color:var(--primary-d);margin-bottom:10px;">Describe your research objective and Zolabs will create a Discussion Guide with probe questions.</div>
+            <div style="display:flex;gap:8px;">
+              <input class="inp" id="aiPromptInput" placeholder="e.g. I want to understand what stops young people from finding formal jobs in rural areas…" style="flex:1;border-color:var(--primary);">
+              <button class="btn btn-primary btn-sm" onclick="generateAIQuestions()">Generate ✨</button>
+            </div>
+          </div>
+
+          <!-- Guide sections -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div>
+              <div style="font-size:16px;font-weight:700;">Discussion Guide</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px;">7 questions · 3 with follow-up probes</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="showToast('Section added','success')">＋ Add Section</button>
+              <button class="btn btn-outline btn-sm" onclick="showToast('Question added','success')">＋ Add Question</button>
+            </div>
+          </div>
+
+          <!-- Opening section -->
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin-bottom:8px;padding-left:4px;">Opening</div>
+          <div class="question-list" id="questionList">
+
+            <div class="question-card">
+              <span class="q-drag">⠿</span>
+              <div class="q-num">1</div>
+              <div class="q-content">
+                <div class="q-text">Can you tell me about your current work situation? Are you currently employed, self-employed, or looking for work?</div>
+                <div class="q-type">🔘 Open-ended · Screening question</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Edit question','info')">✏️</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Probe added','success')">＋ Probe</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Question removed','info')">🗑</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Core section -->
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin:20px 0 8px;padding-left:4px;">Core Questions</div>
+          <div class="question-list">
+
+            <div class="question-card">
+              <span class="q-drag">⠿</span>
+              <div class="q-num">2</div>
+              <div class="q-content">
+                <div class="q-text">What is the main challenge you have faced when trying to find formal employment?</div>
+                <div class="q-type">🔘 Open-ended · Primary question</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Probe added','success')">＋ Probe</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+
+            <!-- Probe -->
+            <div class="question-card probe-card">
+              <div class="q-num probe">↳</div>
+              <div class="q-content">
+                <div class="q-text" style="font-size:13px;">If transport: How far do you typically have to travel to reach job opportunities?</div>
+                <div class="q-type">🔀 Probe · Triggered on "transport" mention</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+
+            <div class="question-card probe-card">
+              <div class="q-num probe">↳</div>
+              <div class="q-content">
+                <div class="q-text" style="font-size:13px;">If skills: What specific skills do you feel you need that you currently don't have?</div>
+                <div class="q-type">🔀 Probe · Triggered on "skills/training" mention</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <span class="q-drag">⠿</span>
+              <div class="q-num">3</div>
+              <div class="q-content">
+                <div class="q-text">Have you received any vocational training or skill development in the last 2 years?</div>
+                <div class="q-type">✅ Yes / No · With follow-up</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs" onclick="showToast('Probe added','success')">＋ Probe</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <span class="q-drag">⠿</span>
+              <div class="q-num">4</div>
+              <div class="q-content">
+                <div class="q-text">What type of work are you most interested in — farming, skilled trade, government, or private sector?</div>
+                <div class="q-type">🔘 Multi-choice · Quantifiable</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs">＋ Probe</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <span class="q-drag">⠿</span>
+              <div class="q-num">5</div>
+              <div class="q-content">
+                <div class="q-text">On a scale of 1 to 5, how optimistic are you about finding better work in the next 12 months?</div>
+                <div class="q-type">📊 Rating · 1–5 scale</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs">＋ Probe</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Closing -->
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text3);margin:20px 0 8px;padding-left:4px;">Closing</div>
+          <div class="question-list">
+            <div class="question-card">
+              <span class="q-drag">⠿</span>
+              <div class="q-num">6</div>
+              <div class="q-content">
+                <div class="q-text">Is there anything else you would like to share about your situation that you think we should know?</div>
+                <div class="q-type">🔘 Open-ended · Optional</div>
+              </div>
+              <div class="q-actions">
+                <button class="btn btn-ghost btn-xs">✏️</button>
+                <button class="btn btn-ghost btn-xs">🗑</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Launch Panel -->
+        <div>
+          <div class="launch-panel">
+            <h3>🚀 Launch Settings</h3>
+
+            <div class="form-group">
+              <label class="form-label">Research Objective</label>
+              <textarea class="ta" style="min-height:70px;font-size:13px;">Understand barriers to formal employment faced by youth aged 18–30 in rural Rajasthan.</textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Agent Language</label>
+              <select class="inp" style="font-size:13px;">
+                <option>Hindi (हिन्दी)</option>
+                <option>English</option>
+                <option>Hinglish (Mix)</option>
+                <option>Rajasthani</option>
+                <option>Bengali</option>
+                <option>Tamil</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Agent Voice Persona</label>
+              <select class="inp" style="font-size:13px;">
+                <option>Meera (Warm · Female)</option>
+                <option>Rajan (Calm · Male)</option>
+                <option>Priya (Friendly · Female)</option>
+              </select>
+            </div>
+
+            <div class="launch-stat">
+              <span class="launch-stat-label">Est. Length of Interview</span>
+              <span class="launch-stat-val">~5 min</span>
+            </div>
+            <div class="launch-stat">
+              <span class="launch-stat-label">Questions</span>
+              <span class="launch-stat-val">6 core + 2 probes</span>
+            </div>
+            <div class="launch-stat">
+              <span class="launch-stat-label">Concurrency</span>
+              <span class="launch-stat-val">5 parallel calls</span>
+            </div>
+
+            <div class="phone-upload" onclick="showToast('Upload CSV or paste numbers','info')">
+              <div class="phone-upload-icon">📱</div>
+              <div class="phone-upload-text">Upload Beneficiary List</div>
+              <div class="phone-upload-sub">CSV with name, phone, language · or paste numbers</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showToast('🚀 Project launched! Calls will begin shortly.','success')">
+                🚀 Launch Project
+              </button>
+              <button class="btn btn-outline" style="width:100%;justify-content:center;font-size:13px;" onclick="showToast('Saved as draft','info')">
+                Save Draft
+              </button>
+            </div>
+
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+              <div style="font-size:12px;font-weight:600;margin-bottom:8px;">Push data to:</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <div class="chip" style="font-size:11px;padding:4px 10px;" onclick="showToast('Google Sheets connected','success')">📊 Sheets</div>
+                <div class="chip" style="font-size:11px;padding:4px 10px;" onclick="showToast('Kobo connected','success')">📋 KoboToolbox</div>
+                <div class="chip" style="font-size:11px;padding:4px 10px;" onclick="showToast('Webhook URL set','success')">🔗 Webhook</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: CALLS (LIVE & HISTORY)
+    ══════════════════════════════════════════════════ -->
+    <section class="screen" id="screen-calls">
+      <div class="section-header" style="margin-bottom:20px;">
+        <div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">Calls</div>
+          <div style="font-size:14px;color:var(--text3);margin-top:2px;">Live monitoring and call history</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="showToast('Exported call log CSV','success')">↓ Export</button>
+        </div>
+      </div>
+
+      <!-- Live calls -->
+      <div style="margin-bottom:24px;">
+        <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text3);margin-bottom:12px;">● 2 Live Now</div>
+
+        <div class="live-call-card" onclick="showScreen('transcript')">
+          <div class="live-indicator"></div>
+          <div class="waveform">
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:700;">Priya Sharma · +91 98765 43210</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">Youth Employment Survey · Q3 of 6 · Hindi</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="badge badge-green" id="timer1">● 2:34</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px;">Confidence: High</div>
+          </div>
+        </div>
+
+        <div class="live-call-card" onclick="showScreen('transcript')">
+          <div class="live-indicator"></div>
+          <div class="waveform">
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+            <div class="waveform-bar"></div>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:14px;font-weight:700;">Anil Kumar · +91 87654 32109</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">Youth Employment Survey · Q5 of 6 · Hindi</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="badge badge-green" id="timer2">● 4:11</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px;">Confidence: High</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call history -->
+      <div class="card" style="overflow:hidden;">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:15px;font-weight:700;">Call History</div>
+          <div class="filter-row" style="margin:0;gap:6px;">
+            <div class="chip active" style="font-size:12px;padding:4px 12px;">All</div>
+            <div class="chip" style="font-size:12px;padding:4px 12px;">Completed</div>
+            <div class="chip" style="font-size:12px;padding:4px 12px;">Partial</div>
+            <div class="chip" style="font-size:12px;padding:4px 12px;">No Answer</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Beneficiary</th>
+                <th>Project</th>
+                <th>Status</th>
+                <th>Duration</th>
+                <th>Answers</th>
+                <th>Sentiment</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="showScreen('transcript')" class="clickable">
+                <td><div style="font-weight:600;">Rekha Devi</div><div style="font-size:12px;color:var(--text3);">+91 91234 56789</div></td>
+                <td><span class="badge badge-primary" style="font-size:11px;">Youth Employment</span></td>
+                <td><span class="badge badge-green">✓ Complete</span></td>
+                <td>4:23</td>
+                <td>6 / 6</td>
+                <td><div class="sentiment-bar"><div class="s-pos" style="width:65%"></div><div class="s-neu" style="width:25%"></div><div class="s-neg" style="width:10%"></div></div></td>
+                <td style="color:var(--text3);font-size:13px;">Today, 11:02 AM</td>
+                <td><button class="btn btn-ghost btn-xs">View →</button></td>
+              </tr>
+              <tr onclick="showScreen('transcript')" class="clickable">
+                <td><div style="font-weight:600;">Suresh Patel</div><div style="font-size:12px;color:var(--text3);">+91 70987 65432</div></td>
+                <td><span class="badge badge-primary" style="font-size:11px;">Youth Employment</span></td>
+                <td><span class="badge badge-amber">⚡ Partial</span></td>
+                <td>1:47</td>
+                <td>3 / 6</td>
+                <td><div class="sentiment-bar"><div class="s-pos" style="width:40%"></div><div class="s-neu" style="width:45%"></div><div class="s-neg" style="width:15%"></div></div></td>
+                <td style="color:var(--text3);font-size:13px;">Today, 10:44 AM</td>
+                <td><button class="btn btn-ghost btn-xs">View →</button></td>
+              </tr>
+              <tr onclick="showScreen('transcript')" class="clickable">
+                <td><div style="font-weight:600;">Lalita Bai</div><div style="font-size:12px;color:var(--text3);">+91 99123 44567</div></td>
+                <td><span class="badge badge-accent" style="font-size:11px;">Healthcare Access</span></td>
+                <td><span class="badge badge-green">✓ Complete</span></td>
+                <td>3:58</td>
+                <td>5 / 5</td>
+                <td><div class="sentiment-bar"><div class="s-pos" style="width:55%"></div><div class="s-neu" style="width:30%"></div><div class="s-neg" style="width:15%"></div></div></td>
+                <td style="color:var(--text3);font-size:13px;">Today, 10:22 AM</td>
+                <td><button class="btn btn-ghost btn-xs">View →</button></td>
+              </tr>
+              <tr>
+                <td><div style="font-weight:600;">Mohan Singh</div><div style="font-size:12px;color:var(--text3);">+91 81234 99876</div></td>
+                <td><span class="badge badge-primary" style="font-size:11px;">Youth Employment</span></td>
+                <td><span class="badge badge-neutral">📵 No Answer</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td style="color:var(--text3);font-size:13px;">Today, 10:05 AM</td>
+                <td><button class="btn btn-ghost btn-xs" onclick="showToast('Retry scheduled','success')">Retry</button></td>
+              </tr>
+              <tr onclick="showScreen('transcript')" class="clickable">
+                <td><div style="font-weight:600;">Geeta Kumari</div><div style="font-size:12px;color:var(--text3);">+91 94321 12345</div></td>
+                <td><span class="badge badge-primary" style="font-size:11px;">Youth Employment</span></td>
+                <td><span class="badge badge-green">✓ Complete</span></td>
+                <td>5:14</td>
+                <td>6 / 6</td>
+                <td><div class="sentiment-bar"><div class="s-pos" style="width:75%"></div><div class="s-neu" style="width:20%"></div><div class="s-neg" style="width:5%"></div></div></td>
+                <td style="color:var(--text3);font-size:13px;">Yesterday, 3:45 PM</td>
+                <td><button class="btn btn-ghost btn-xs">View →</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: TRANSCRIPT
+    ══════════════════════════════════════════════════ -->
+    <section class="screen" id="screen-transcript">
+      <!-- Header bar -->
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="showScreen('calls')">← Back</button>
+        <div style="flex:1;">
+          <div style="font-size:18px;font-weight:800;letter-spacing:-0.3px;">Rekha Devi <span style="font-weight:400;color:var(--text3);font-size:15px;">· +91 91234 56789</span></div>
+          <div style="font-size:13px;color:var(--text3);">Youth Employment Survey · 4 min 23 sec · Hindi · Today 11:02 AM</div>
+        </div>
+        <span class="badge badge-green">✓ Complete · 6/6 answers</span>
+        <button class="btn btn-outline btn-sm" onclick="showToast('Transcript exported','success')">↓ Export</button>
+      </div>
+
+      <div class="transcript-layout">
+
+        <!-- Chat bubbles -->
+        <div>
+          <div class="callout info" style="margin-bottom:16px;">
+            <span>🤖</span>
+            <span><strong>AI Research Agent (Meera)</strong> · Hindi · Auto-transcribed and translated</span>
+          </div>
+
+          <div class="bubble-container">
+
+            <div class="bubble-wrap agent">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent">नमस्ते! मैं मीरा हूँ — SEWA Bharat की तरफ से। क्या मैं आपसे 5 मिनट के लिए आपकी रोजगार की स्थिति के बारे में बात कर सकती हूँ?<br><span style="font-size:11px;opacity:0.75;">(Hello! I'm Meera from SEWA Bharat. May I speak with you for 5 minutes about your work situation?)</span></div>
+                <div class="bubble-time">0:04</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap beneficiary">
+              <div class="bubble-avatar beneficiary">R</div>
+              <div>
+                <div class="bubble beneficiary">हाँ, बोलिए।<br><span style="font-size:11px;color:var(--text3);">(Yes, go ahead.)</span></div>
+                <div class="bubble-time">0:09</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap agent">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent">क्या आप इस समय काम कर रही हैं, या काम की तलाश में हैं?<br><span style="font-size:11px;opacity:0.75;">(Are you currently working, or looking for work?)</span></div>
+                <div class="bubble-time">0:13</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap beneficiary">
+              <div class="bubble-avatar beneficiary">R</div>
+              <div>
+                <div class="bubble beneficiary">अभी घर पर हूँ। पहले सिलाई का काम करती थी पर बंद हो गया।<br><span style="font-size:11px;color:var(--text3);">(Currently at home. I used to do tailoring work but it stopped.)</span></div>
+                <div class="bubble-time">0:22</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap agent">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent">काम मिलने में सबसे बड़ी परेशानी क्या रही? <br><span style="font-size:11px;opacity:0.75;">(What has been the biggest difficulty in finding work?)</span></div>
+                <div class="bubble-time">0:31</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap beneficiary">
+              <div class="bubble-avatar beneficiary">R</div>
+              <div>
+                <div class="bubble beneficiary">बच्चों को देखना पड़ता है और पास में कोई अच्छा काम है नहीं। शहर दूर है।<br><span style="font-size:11px;color:var(--text3);">(I have to look after the children and there's no good work nearby. The city is far.)</span></div>
+                <div class="bubble-time">0:44</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap agent" style="position:relative;">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent" style="border: 2px solid rgba(255,255,255,0.3);">शहर कितना दूर है आपके घर से?<br><span style="font-size:11px;opacity:0.75;">(How far is the city from your home?) </span><br><span style="font-size:10px;background:rgba(255,255,255,0.2);padding:2px 6px;border-radius:10px;margin-top:4px;display:inline-block;">🔀 Probe triggered: transport</span></div>
+                <div class="bubble-time">0:52</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap beneficiary">
+              <div class="bubble-avatar beneficiary">R</div>
+              <div>
+                <div class="bubble beneficiary">करीब 25 किलोमीटर। बस भी ठीक नहीं चलती।<br><span style="font-size:11px;color:var(--text3);">(About 25 km. Buses don't run properly either.)</span></div>
+                <div class="bubble-time">1:03</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap agent">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent">क्या आपने कोई ट्रेनिंग या कौशल विकास का कार्यक्रम किया है पिछले 2 साल में?<br><span style="font-size:11px;opacity:0.75;">(Have you done any training or skill development in the last 2 years?)</span></div>
+                <div class="bubble-time">1:14</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap beneficiary">
+              <div class="bubble-avatar beneficiary">R</div>
+              <div>
+                <div class="bubble beneficiary">नहीं। पास में ऐसा कुछ नहीं है।<br><span style="font-size:11px;color:var(--text3);">(No. There's nothing like that nearby.)</span></div>
+                <div class="bubble-time">1:21</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap agent">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent">अगले 12 महीनों में बेहतर काम मिलने की उम्मीद 1 से 5 में कितनी है?<br><span style="font-size:11px;opacity:0.75;">(On a scale of 1–5, how hopeful are you about finding better work in 12 months?)</span></div>
+                <div class="bubble-time">1:34</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap beneficiary">
+              <div class="bubble-avatar beneficiary">R</div>
+              <div>
+                <div class="bubble beneficiary">2… ज़्यादा उम्मीद नहीं है।<br><span style="font-size:11px;color:var(--text3);">(2… Not much hope.)</span></div>
+                <div class="bubble-time">1:41</div>
+              </div>
+            </div>
+
+            <div class="bubble-wrap agent">
+              <div class="bubble-avatar agent">M</div>
+              <div>
+                <div class="bubble agent">बहुत-बहुत धन्यवाद, रेखा जी। आपका समय बहुमूल्य है।<br><span style="font-size:11px;opacity:0.75;">(Thank you so much, Rekha. Your time is precious.)</span></div>
+                <div class="bubble-time">4:18</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Answers / insights panel -->
+        <div>
+          <div class="answers-panel">
+            <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Extracted Answers</div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">Auto-extracted by AI Research Agent</div>
+
+            <div class="answer-item">
+              <div class="answer-q">Q1 · Current Work Status</div>
+              <div class="answer-val">Not employed · Homemaker</div>
+              <div class="answer-conf">✓ High confidence · 96%</div>
+            </div>
+
+            <div class="answer-item">
+              <div class="answer-q">Q2 · Primary Barrier</div>
+              <div class="answer-val">Childcare + Distance to work</div>
+              <div class="answer-conf">✓ High confidence · 94%</div>
+            </div>
+
+            <div class="answer-item">
+              <div class="answer-q">Probe · Distance to city</div>
+              <div class="answer-val">~25 km · Poor bus connectivity</div>
+              <div class="answer-conf">✓ High confidence · 98%</div>
+            </div>
+
+            <div class="answer-item">
+              <div class="answer-q">Q3 · Recent Training</div>
+              <div class="answer-val">No</div>
+              <div class="answer-conf">✓ High confidence · 99%</div>
+            </div>
+
+            <div class="answer-item">
+              <div class="answer-q">Q5 · Employment Optimism (1–5)</div>
+              <div class="answer-val">2 / 5 · Low</div>
+              <div class="answer-conf">✓ High confidence · 97%</div>
+            </div>
+
+            <div class="answer-item">
+              <div class="answer-q">Overall Sentiment</div>
+              <div>
+                <div class="sentiment-bar" style="height:8px;margin:6px 0;">
+                  <div class="s-pos" style="width:25%"></div>
+                  <div class="s-neu" style="width:40%"></div>
+                  <div class="s-neg" style="width:35%"></div>
+                </div>
+                <div style="font-size:12px;color:var(--text3);">Largely resigned · Low hope expressed</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
+              <div style="font-size:12px;font-weight:700;margin-bottom:8px;">🔑 Key Themes</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="badge badge-red">Transport barrier</span>
+                <span class="badge badge-amber">No childcare</span>
+                <span class="badge badge-neutral">No local jobs</span>
+                <span class="badge badge-red">No training access</span>
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;" onclick="showToast('Answer data pushed to Google Sheets','success')">
+                ↗ Push to Google Sheets
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: ANALYTICS
+    ══════════════════════════════════════════════════ -->
+    <section class="screen" id="screen-analytics">
+
+      <div class="section-header" style="margin-bottom:24px;">
+        <div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">Analytics</div>
+          <div style="font-size:14px;color:var(--text3);">Youth Employment Survey · 462 completed interviews</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select class="inp" style="width:auto;font-size:13px;">
+            <option>Youth Employment Survey</option>
+            <option>Healthcare Access</option>
+            <option>Alumni Tracking</option>
+          </select>
+          <button class="btn btn-outline btn-sm" onclick="showToast('Report exported','success')">↓ Export</button>
+        </div>
+      </div>
+
+      <!-- Top stats -->
+      <div class="stats-grid" style="margin-bottom:24px;">
+        <div class="stat-card">
+          <div class="stat-label">Completed Calls <span class="stat-icon">✅</span></div>
+          <div class="stat-value" style="color:var(--primary)">462</div>
+          <div class="stat-delta up">78% completion rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg. Interview Duration <span class="stat-icon">⏱</span></div>
+          <div class="stat-value">4:38</div>
+          <div class="stat-delta">Target: ~5 min</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg. Data Confidence <span class="stat-icon">🎯</span></div>
+          <div class="stat-value" style="color:var(--green)">94%</div>
+          <div class="stat-delta up">AI extraction accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Employment Optimism <span class="stat-icon">😔</span></div>
+          <div class="stat-value" style="color:var(--amber)">2.3</div>
+          <div class="stat-delta">Out of 5 · Avg. rating</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+
+        <!-- Primary Barriers chart -->
+        <div class="card card-p">
+          <div class="section-title" style="margin-bottom:16px;">Top Employment Barriers</div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">Distance / Transport</div>
+              <div class="bar-track"><div class="bar-fill" style="width:87%"></div></div>
+              <div class="bar-val">87%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Childcare responsibility</div>
+              <div class="bar-track"><div class="bar-fill" style="width:74%"></div></div>
+              <div class="bar-val">74%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">No local opportunities</div>
+              <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
+              <div class="bar-val">68%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Skill / qualification gap</div>
+              <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+              <div class="bar-val">52%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Discrimination</div>
+              <div class="bar-track"><div class="bar-fill accent" style="width:31%"></div></div>
+              <div class="bar-val">31%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Financial (travel cost)</div>
+              <div class="bar-track"><div class="bar-fill accent" style="width:28%"></div></div>
+              <div class="bar-val">28%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sector preference + optimism -->
+        <div>
+          <div class="card card-p" style="margin-bottom:16px;">
+            <div class="section-title" style="margin-bottom:16px;">Preferred Sector</div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <div class="bar-label">Skilled trade</div>
+                <div class="bar-track"><div class="bar-fill" style="width:38%"></div></div>
+                <div class="bar-val">38%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Government</div>
+                <div class="bar-track"><div class="bar-fill" style="width:34%"></div></div>
+                <div class="bar-val">34%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Self-employment</div>
+                <div class="bar-track"><div class="bar-fill accent" style="width:22%"></div></div>
+                <div class="bar-val">22%</div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-label">Private sector</div>
+                <div class="bar-track"><div class="bar-fill accent" style="width:6%"></div></div>
+                <div class="bar-val">6%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-p">
+            <div class="section-title" style="margin-bottom:16px;">Received Vocational Training</div>
+            <div class="donut-wrap">
+              <div class="donut">
+                <svg viewBox="0 0 36 36" width="120" height="120">
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--bg3)" stroke-width="3.5"/>
+                  <circle cx="18" cy="18" r="15.9155" fill="none" stroke="var(--primary)" stroke-width="3.5"
+                    stroke-dasharray="22 78" stroke-dashoffset="25" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+                </svg>
+                <div class="donut-center">
+                  <div class="ring-pct" style="color:var(--primary)">22%</div>
+                  <div class="ring-sub">trained</div>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>Had training (22%)</div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--bg3)"></div>No training (78%)</div>
+                <div style="margin-top:8px;font-size:12px;color:var(--text3);line-height:1.5;">Of those who had training: 91% said it was not enough to get a job.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Key quotes row -->
+      <div class="card card-p">
+        <div class="section-title" style="margin-bottom:16px;">Key Themes from Open Responses</div>
+        <div class="grid-3">
+          <div style="background:var(--primary-l);border-radius:var(--radius-sm);padding:16px;border-left:3px solid var(--primary);">
+            <div style="font-size:12px;font-weight:700;color:var(--primary-d);margin-bottom:6px;">TRANSPORT · 87% mentioned</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.5;font-style:italic;">"शहर बहुत दूर है और बस भी ठीक नहीं"<br><span style="color:var(--text3)">"The city is too far and buses don't work"</span></div>
+          </div>
+          <div style="background:var(--accent-l);border-radius:var(--radius-sm);padding:16px;border-left:3px solid var(--accent);">
+            <div style="font-size:12px;font-weight:700;color:#7a3010;margin-bottom:6px;">CHILDCARE · 74% mentioned</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.5;font-style:italic;">"बच्चे छोटे हैं, कौन देखेगा?"<br><span style="color:var(--text3)">"My kids are young, who will look after them?"</span></div>
+          </div>
+          <div style="background:var(--purple-l);border-radius:var(--radius-sm);padding:16px;border-left:3px solid var(--purple);">
+            <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:6px;">LOCAL JOBS · 68% mentioned</div>
+            <div style="font-size:13px;color:var(--text2);line-height:1.5;font-style:italic;">"यहाँ कोई काम है ही नहीं"<br><span style="color:var(--text3)">"There is simply no work here"</span></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SCREEN: AI INSIGHTS
+    ══════════════════════════════════════════════════ -->
+    <section class="screen" id="screen-insights">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div>
+          <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">AI Insights</div>
+          <div style="font-size:14px;color:var(--text3);">Research Agent analysis · Youth Employment Survey</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Generating new insight…','info')">✨ Generate More</button>
+      </div>
+
+      <div class="insight-card">
+        <span class="insight-icon">🔴</span>
+        <div>
+          <div class="insight-title">Critical Finding: Transport is the #1 structural barrier</div>
+          <div class="insight-body">87% of beneficiaries cited transport distance or cost as a barrier. The average mentioned distance was 22 km to the nearest job cluster. Poor bus connectivity was mentioned in 71% of these cases — suggesting infrastructure gap, not simply distance.</div>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <span class="insight-icon">👶</span>
+        <div>
+          <div class="insight-title">Childcare burden falls disproportionately on women</div>
+          <div class="insight-body">74% of female respondents mentioned childcare as a barrier (vs. 12% of male respondents). 89% of these women had no access to creche, daycare, or community childcare within 5 km. This suggests that employment interventions need a childcare infrastructure component to be effective for women.</div>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <span class="insight-icon">📉</span>
+        <div>
+          <div class="insight-title">Employment optimism is very low (avg. 2.3 / 5)</div>
+          <div class="insight-body">Across all 462 respondents, average optimism was 2.3 out of 5. Only 14% rated 4 or higher. This suggests that even where structural barriers are addressed, motivational and confidence interventions may also be needed. Optimism correlated positively with prior training (r = 0.62).</div>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <span class="insight-icon">✅</span>
+        <div>
+          <div class="insight-title">Vocational training has strong but underused potential</div>
+          <div class="insight-body">Only 22% of respondents received any vocational training. However, of those who did, 68% reported improved employment outcomes. This is the highest positive correlation in the dataset. Scaling access to training may be the most cost-effective intervention available.</div>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <span class="insight-icon">🎯</span>
+        <div>
+          <div class="insight-title">Skilled trades and government jobs dominate stated preferences</div>
+          <div class="insight-body">38% prefer skilled trades; 34% prefer government jobs. Only 6% expressed interest in private sector employment. This contrasts with available job market supply in the region and may indicate a mismatch in aspirations that career counselling could address.</div>
+        </div>
+      </div>
+
+    </section>
+
+  </div><!-- /content -->
+</main>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: New Project
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="newProjectModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">New Project</div>
+        <div class="modal-sub">Start a new data collection study</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('newProjectModal')">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div style="margin-bottom:20px;">
+        <div class="form-label" style="margin-bottom:10px;">Choose a template</div>
+        <div class="template-grid">
+          <div class="template-card selected" onclick="selectTemplate(this)">
+            <div class="template-icon">🌾</div>
+            <div class="template-name">Livelihood Survey</div>
+            <div class="template-desc">Income, employment barriers, and skill gaps</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate(this)">
+            <div class="template-icon">🏥</div>
+            <div class="template-name">Health Access</div>
+            <div class="template-desc">PHC utilisation, treatment seeking</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate(this)">
+            <div class="template-icon">🎓</div>
+            <div class="template-name">Alumni / Impact</div>
+            <div class="template-desc">Post-programme outcome tracking</div>
+          </div>
+          <div class="template-card" onclick="selectTemplate(this)">
+            <div class="template-icon">📝</div>
+            <div class="template-name">Blank Project</div>
+            <div class="template-desc">Start from scratch with AI generation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Project Name</label>
+        <input class="inp" placeholder="e.g. Youth Employment Survey — Rajasthan Q1">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Research Objective <span style="color:var(--accent)">*</span></label>
+        <textarea class="ta" placeholder="Describe what you want to learn from beneficiaries. The AI Agent will use this to guide conversations and extract the right answers.&#10;&#10;e.g. Understand barriers to formal employment faced by youth aged 18–30 in rural Rajasthan."></textarea>
+        <div class="form-hint">💡 A clear research objective helps the AI ask better follow-up questions.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label class="form-label">Programme / Sector</label>
+          <select class="inp">
+            <option>Livelihoods</option>
+            <option>Health</option>
+            <option>Education</option>
+            <option>WASH</option>
+            <option>Women Empowerment</option>
+            <option>Agriculture</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target Beneficiaries</label>
+          <input class="inp" type="number" placeholder="e.g. 500">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Agent Language</label>
+        <select class="inp">
+          <option>Hindi</option>
+          <option>English</option>
+          <option>Bengali</option>
+          <option>Tamil</option>
+          <option>Telugu</option>
+          <option>Marathi</option>
+          <option>Rajasthani</option>
+        </select>
+      </div>
+
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('newProjectModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal('newProjectModal');showScreen('builder');showToast('Project created — now build your Discussion Guide ✨','success')">
+        Create Project →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════ -->
+<script>
+  /* ── Navigation ── */
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const map = { dashboard: 0, projects: 1, builder: 2, calls: 3, transcript: 3, analytics: 4, insights: 5 };
+    const items = document.querySelectorAll('.nav-item');
+    const labels = { dashboard:'Dashboard', projects:'Projects', builder:'Discussion Guide Builder', calls:'Calls', transcript:'Call Transcript', analytics:'Analytics', insights:'AI Insights' };
+    document.getElementById('topbar-title').textContent = labels[id] || id;
+
+    const clickMap = { dashboard:0, projects:1, builder:2, calls:3, transcript:3, analytics:4, insights:5 };
+    if (clickMap[id] !== undefined) {
+      const target = items[clickMap[id]];
+      if (target) target.classList.add('active');
+    }
+
+    // update topbar for transcript
+    if (id === 'transcript') {
+      document.getElementById('topbar-title').textContent = 'Call Transcript';
+    }
+  }
+
+  /* ── Modal ── */
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  /* ── Toast ── */
+  function showToast(msg, type = '') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = 'toast' + (type ? ' ' + type : '');
+    const icons = { success: '✓', info: 'ℹ', '': '●' };
+    t.innerHTML = `<span>${icons[type]||'●'}</span><span>${msg}</span>`;
+    c.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(10px)'; t.style.transition = '0.3s'; setTimeout(() => t.remove(), 300); }, 3200);
+  }
+
+  /* ── Template selection ── */
+  function selectTemplate(el) {
+    el.closest('.template-grid').querySelectorAll('.template-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  /* ── AI question generation simulation ── */
+  function generateAIQuestions() {
+    const inp = document.getElementById('aiPromptInput');
+    if (!inp.value.trim()) { showToast('Please describe your research objective first', ''); return; }
+    showToast('✨ Generating Discussion Guide…', 'info');
+    setTimeout(() => showToast('6 questions generated with 3 probes! Review and edit below.', 'success'), 1800);
+  }
+
+  /* ── Live call timers ── */
+  let secs1 = 154; // 2:34
+  let secs2 = 251; // 4:11
+
+  function fmtTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `● ${m}:${sec.toString().padStart(2,'0')}`;
+  }
+
+  setInterval(() => {
+    secs1++; secs2++;
+    const t1 = document.getElementById('timer1');
+    const t2 = document.getElementById('timer2');
+    if (t1) t1.textContent = fmtTime(secs1);
+    if (t2) t2.textContent = fmtTime(secs2);
+  }, 1000);
+
+  /* ── Filter chip click ── */
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      const group = this.closest('.filter-row');
+      if (group) {
+        group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+      }
+    });
+  });
+
+  /* ── Tab bar ── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const bar = this.closest('.tab-bar');
+      bar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+</script>
+</body>
+</html>
